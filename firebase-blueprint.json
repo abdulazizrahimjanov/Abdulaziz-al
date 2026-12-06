@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "UserRoot": {
+      "title": "UserRoot",
+      "description": "Root user account settings and immutable role boundary.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["user"] },
+        "defaultMode": { "type": "string", "enum": ["AUTO", "MANUAL"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "language": { "type": "string", "enum": ["uz", "en", "ru"] },
+        "memoryEnabled": { "type": "boolean" },
+        "voiceAutoSpeak": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "defaultMode", "theme", "language", "memoryEnabled", "voiceAutoSpeak", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile details isolated per user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["uz", "en", "ru"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "language", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI conversation thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mode": { "type": "string", "enum": ["AUTO", "MANUAL"] },
+        "selectedModelId": { "type": "string", "maxLength": 128 },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "mode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 32000 },
+        "modelId": { "type": "string", "maxLength": 128 },
+        "providerId": { "type": "string", "maxLength": 64 },
+        "routingReason": { "type": "string", "maxLength": 300 },
+        "promptTokens": { "type": "integer" },
+        "completionTokens": { "type": "integer" },
+        "totalTokens": { "type": "integer" },
+        "estimatedCostUsd": { "type": "number" },
+        "latencyMs": { "type": "integer" },
+        "attachmentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "conversationId", "role", "content", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved personal memory record (no secrets or credentials allowed).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["preference", "project", "context", "fact"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "source": { "type": "string", "enum": ["manual", "assistant_suggested"] },
+        "enabled": { "type": "boolean" },
+        "embeddingConfigured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "category", "title", "content", "source", "enabled", "embeddingConfigured", "createdAt", "updatedAt"]
+    },
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Structured user preference entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "key": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "value": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["ai", "voice", "ui", "privacy"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "key", "value", "category", "updatedAt"]
+    },
+    "AIConnectionMetadata": {
+      "title": "AIConnectionMetadata",
+      "description": "Publicly safe AI provider connection metadata without any raw API tokens.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["openai", "gemini", "anthropic", "deepseek", "mistral", "openrouter"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "enabled": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["connected", "error", "disabled", "untested"] },
+        "defaultModel": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "selectedModels": { "type": "array", "description": "Bounded list of up to 20 enabled model IDs." },
+        "maskedKeyHint": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "lastTestedAt": { "type": "string", "format": "date-time" },
+        "lastError": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "provider", "label", "enabled", "status", "defaultModel", "selectedModels", "maskedKeyHint", "createdAt", "updatedAt"]
+    },
+    "AICredentialEncrypted": {
+      "title": "AICredentialEncrypted",
+      "description": "Server-only AES-256-GCM encrypted API token envelope. Blocked from all client Firestore access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "connectionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["openai", "gemini", "anthropic", "deepseek", "mistral", "openrouter"] },
+        "ciphertext": { "type": "string", "maxLength": 2048 },
+        "iv": { "type": "string", "maxLength": 64 },
+        "authTag": { "type": "string", "maxLength": 64 },
+        "keyVersion": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "connectionId", "provider", "ciphertext", "iv", "authTag", "keyVersion", "updatedAt"]
+    },
+    "UsageRecord": {
+      "title": "UsageRecord",
+      "description": "Immutable AI request usage record distinguishing provider-reported vs estimated metrics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["openai", "gemini", "anthropic", "deepseek", "mistral", "openrouter"] },
+        "modelId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "requestType": { "type": "string", "enum": ["chat", "stream", "file", "image", "voice_stt", "voice_tts", "screen"] },
+        "promptTokens": { "type": "integer" },
+        "completionTokens": { "type": "integer" },
+        "totalTokens": { "type": "integer" },
+        "estimatedCostUsd": { "type": "number" },
+        "usageSource": { "type": "string", "enum": ["provider_reported", "estimated"] },
+        "success": { "type": "boolean" },
+        "errorCode": { "type": "string", "maxLength": 64 },
+        "latencyMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "provider", "modelId", "requestType", "promptTokens", "completionTokens", "totalTokens", "estimatedCostUsd", "usageSource", "success", "latencyMs", "createdAt"]
+    },
+    "UserFile": {
+      "title": "UserFile",
+      "description": "Metadata for user uploaded documents, code files, or images stored in Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "sizeBytes": { "type": "integer" },
+        "storagePath": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "category": { "type": "string", "enum": ["image", "document", "code", "audio", "screenshot"] },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "extractedTextPreview": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "mimeType", "sizeBytes", "storagePath", "category", "createdAt", "updatedAt"]
+    },
+    "ManagedDevice": {
+      "title": "ManagedDevice",
+      "description": "Authorized Android or Windows companion agent device.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "enum": ["android", "windows"] },
+        "status": { "type": "string", "enum": ["paired", "active", "stopped", "offline"] },
+        "screenSharingActive": { "type": "boolean" },
+        "accessibilityEnabled": { "type": "boolean" },
+        "emergencyStopped": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "platform", "status", "screenSharingActive", "accessibilityEnabled", "emergencyStopped", "createdAt", "updatedAt"]
+    },
+    "ActionLog": {
+      "title": "ActionLog",
+      "description": "Audit log of device control actions and user confirmation states.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actionType": { "type": "string", "enum": ["tap", "scroll", "type", "back", "launch_app", "screenshot", "emergency_stop"] },
+        "target": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "requiresConfirmation": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "executed", "rejected", "stopped"] },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "deviceId", "actionType", "target", "requiresConfirmation", "approved", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserRoot" },
+      "description": "User root settings and role boundary document."
+    },
+    "/users/{uid}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile details."
+    },
+    "/users/{uid}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User conversation metadata."
+    },
+    "/users/{uid}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages belonging to a user conversation."
+    },
+    "/users/{uid}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-approved personal memories."
+    },
+    "/users/{uid}/preferences/{preferenceId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "User preference settings."
+    },
+    "/users/{uid}/aiConnections/{connectionId}": {
+      "schema": { "$ref": "#/entities/AIConnectionMetadata" },
+      "description": "Safe AI provider connection metadata without secrets."
+    },
+    "/users/{uid}/aiCredentials/{connectionId}": {
+      "schema": { "$ref": "#/entities/AICredentialEncrypted" },
+      "description": "Server-only encrypted AI API credentials (client access strictly denied)."
+    },
+    "/users/{uid}/usage/{usageId}": {
+      "schema": { "$ref": "#/entities/UsageRecord" },
+      "description": "Immutable AI usage and token statistics."
+    },
+    "/users/{uid}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/UserFile" },
+      "description": "Uploaded file metadata and analysis summaries."
+    },
+    "/users/{uid}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/ManagedDevice" },
+      "description": "Authorized Android and Windows companion devices."
+    },
+    "/users/{uid}/actionLogs/{actionId}": {
+      "schema": { "$ref": "#/entities/ActionLog" },
+      "description": "Audit log of device control actions."
+    }
+  }
+}

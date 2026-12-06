@@ -1,0 +1,6 @@
+{
+  "name": "ABDULAZIZ AI",
+  "description": "O'zbek tilidagi ko'p provayderli shaxsiy sun'iy intellekt platformasi — AUTO router, xotira, ovoz, fayl tahlili va qurilma boshqaruvi.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

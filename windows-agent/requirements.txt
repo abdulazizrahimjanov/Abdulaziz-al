@@ -1,0 +1,7 @@
+mss==9.0.2
+Pillow==11.0.0
+pyautogui==0.9.54
+pytesseract==0.3.13
+requests==2.32.3
+cryptography==44.0.0
+pygetwindow==0.0.9
